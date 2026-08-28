@@ -1,0 +1,12 @@
+[Unit]
+# Install this on the Proxmox HOST. It writes /srv/aoo/volumes.json, read by the container.
+# Edit the labels and paths below to match your own pools and mount points.
+Description=aoo-display - volume usage for the LCD panel
+
+[Service]
+Type=oneshot
+ExecStartPre=/bin/mkdir -p /srv/aoo
+ExecStart=/usr/local/bin/aoo-volumes.sh /srv/aoo/volumes.json \
+    "Tank=tank" \
+    "Backup=/mnt/pve/backup" \
+    "pve-root=/"

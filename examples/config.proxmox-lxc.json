@@ -1,0 +1,224 @@
+{
+  "_comment": "Real-world example: AOOSTAR WTR MAX with Proxmox on the metal and the USB panel passed through to an LXC container. 4 SATA drives via drivetemp, 3 NVMe, k10temp, amdgpu, 2 memory modules. Replace host and token_secret.",
+  "device": "auto",
+  "usb": "0416:90a1",
+  "write_only": true,
+  "refresh_seconds": 1.0,
+  "chunk_batch": 1,
+  "flush_each_write": true,
+  "full_refresh_seconds": 300,
+  "display_on_hour": 8,
+  "display_off_hour": 23,
+  "off_on_exit": true,
+  "decimals": 1,
+  "decimal_comma": true,
+  "show_disk_models": false,
+  "show_current_value": true,
+  "graph": {
+    "window_hours": 5,
+    "sample_seconds": 30,
+    "buckets": 150,
+    "tick_minutes": 60,
+    "history_file": "/var/lib/aoo-display/history.json"
+  },
+  "sensors": {
+    "smartctl": false,
+    "disk_refresh_seconds": 20,
+    "proxmox": {
+      "enabled": true,
+      "host": "192.168.1.10",
+      "port": 8006,
+      "node": "proxmox",
+      "token_id": "display@pve!lcd",
+      "token_secret": "PUT-YOUR-TOKEN-SECRET-HERE",
+      "verify_tls": false,
+      "refresh_seconds": 30,
+      "storages": [],
+      "labels": {
+        "local": "pve-root",
+        "SharedStorage": "Shared",
+        "ProxmoxBackup": "Backup",
+        "NVMeSamsung2TB": "NVMe 2T"
+      },
+      "use_for": [
+        "volumes",
+        "cpu_usage",
+        "ram_usage",
+        "ram_bytes",
+        "uptime",
+        "load",
+        "network",
+        "hostname"
+      ]
+    },
+    "interface": "eth0",
+    "volumes": [],
+    "labels": {
+      "sda": "HDD1",
+      "sdb": "HDD2",
+      "sdc": "HDD3",
+      "sdd": "HDD4",
+      "nvme0": "NVMe1",
+      "nvme1": "NVMe2",
+      "nvme2": "NVMe3"
+    },
+    "hide": [],
+    "_comment_smartctl": "false: the 4 internal drives already come from drivetemp, so USB drives are never polled and never woken up."
+  },
+  "scales": {
+    "storage": [
+      [
+        0,
+        "#7FD8FF"
+      ],
+      [
+        60,
+        "#12A8F0"
+      ],
+      [
+        60,
+        "#FFDD4D"
+      ],
+      [
+        80,
+        "#FF9A0A"
+      ],
+      [
+        80,
+        "#FF4438"
+      ],
+      [
+        100,
+        "#F01008"
+      ]
+    ],
+    "cpu": [
+      [
+        0,
+        "#7EC8FF"
+      ],
+      [
+        75,
+        "#1665F5"
+      ],
+      [
+        75,
+        "#FFDD4D"
+      ],
+      [
+        88,
+        "#FF9A0A"
+      ],
+      [
+        88,
+        "#FF4438"
+      ],
+      [
+        100,
+        "#F01008"
+      ]
+    ],
+    "load": [
+      [
+        0,
+        "#7BE05A"
+      ],
+      [
+        40,
+        "#C8DE33"
+      ],
+      [
+        62,
+        "#EAD622"
+      ],
+      [
+        82,
+        "#FFA22B"
+      ],
+      [
+        100,
+        "#FF3B30"
+      ]
+    ],
+    "percent": [
+      [
+        0,
+        "#34D399"
+      ],
+      [
+        60,
+        "#FFDD4D"
+      ],
+      [
+        85,
+        "#FF9A0A"
+      ],
+      [
+        95,
+        "#FF4438"
+      ]
+    ]
+  },
+  "pages": [
+    {
+      "type": "overview_temp",
+      "seconds": 5,
+      "aggregate": "max"
+    },
+    {
+      "type": "detail",
+      "group": "hdd",
+      "seconds": 2
+    },
+    {
+      "type": "detail",
+      "group": "nvme",
+      "seconds": 2
+    },
+    {
+      "type": "detail_pair",
+      "group": "cpu",
+      "seconds": 2
+    },
+    {
+      "type": "detail",
+      "group": "cpu",
+      "seconds": 2,
+      "min_items": 4
+    },
+    {
+      "type": "detail_pair",
+      "group": "gpu",
+      "seconds": 2
+    },
+    {
+      "type": "detail_pair",
+      "group": "ram",
+      "seconds": 2
+    },
+    {
+      "type": "area",
+      "metric": "cpu",
+      "seconds": 5
+    },
+    {
+      "type": "area",
+      "metric": "gpu",
+      "seconds": 5
+    },
+    {
+      "type": "area",
+      "metric": "ram",
+      "seconds": 5
+    },
+    {
+      "type": "network",
+      "seconds": 5,
+      "link_mbit": 10000
+    },
+    {
+      "type": "storage",
+      "seconds": 5
+    }
+  ]
+}

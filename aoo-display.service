@@ -1,0 +1,20 @@
+[Unit]
+Description=AOOSTAR WTR MAX - LCD dashboard
+After=multi-user.target
+Conflicts=aster-display.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -m aoo_display.app --config /opt/aoo-display/config.json
+WorkingDirectory=/opt/aoo-display
+Restart=always
+RestartSec=5
+StateDirectory=aoo-display
+Nice=5
+
+# The panel is switched off when the service stops (off_on_exit in the config)
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,220 @@
+{
+  "_comment": "aoo-display configuration. Every key is optional; missing keys fall back to their defaults. Keys starting with _ are comments and are ignored. Full reference: docs/configuration.md",
+  "device": "auto",
+  "usb": "0416:90a1",
+  "write_only": true,
+  "refresh_seconds": 1.0,
+  "display_on_hour": 8,
+  "display_off_hour": 23,
+  "off_on_exit": true,
+  "font": null,
+  "decimals": 1,
+  "decimal_comma": true,
+  "show_disk_models": false,
+  "show_current_value": true,
+  "graph": {
+    "window_hours": 5,
+    "sample_seconds": 30,
+    "buckets": 150,
+    "tick_minutes": 60,
+    "history_file": "/var/lib/aoo-display/history.json"
+  },
+  "sensors": {
+    "sensor_file": null,
+    "sensor_file_max_age": 120,
+    "prefer_file": null,
+    "disk_refresh_seconds": 20,
+    "smartctl": true,
+    "interface": null,
+    "volumes": [
+      {
+        "mount": "/",
+        "label": "root"
+      }
+    ],
+    "labels": {
+      "_comment": "Rename devices. The key is the device name: sda, sdb, nvme0, ...",
+      "sda": "HDD1"
+    },
+    "hide": [],
+    "hdd_order": null,
+    "proxmox": {
+      "_note": "Only needed when running inside a Proxmox container or VM. See docs/proxmox.md.",
+      "enabled": false,
+      "host": "192.168.1.10",
+      "port": 8006,
+      "node": "",
+      "token_id": "display@pve!lcd",
+      "token_secret": "",
+      "verify_tls": false,
+      "refresh_seconds": 30,
+      "dedupe": true,
+      "storages": [],
+      "labels": {},
+      "use_for": [
+        "volumes",
+        "cpu_usage",
+        "ram_usage",
+        "ram_bytes",
+        "uptime",
+        "load",
+        "network",
+        "hostname"
+      ],
+      "_comment": "Only needed inside a Proxmox container or VM: gives the host's storage, load and network through a read-only API token. See docs/proxmox.md."
+    },
+    "_comment_files": "sensor_file / volumes_file: data collected elsewhere, for when this runs in a container. See docs/proxmox.md."
+  },
+  "scales": {
+    "storage": [
+      [
+        0,
+        "#7FD8FF"
+      ],
+      [
+        60,
+        "#12A8F0"
+      ],
+      [
+        60,
+        "#FFDD4D"
+      ],
+      [
+        80,
+        "#FF9A0A"
+      ],
+      [
+        80,
+        "#FF4438"
+      ],
+      [
+        100,
+        "#F01008"
+      ]
+    ],
+    "cpu": [
+      [
+        0,
+        "#7EC8FF"
+      ],
+      [
+        75,
+        "#1665F5"
+      ],
+      [
+        75,
+        "#FFDD4D"
+      ],
+      [
+        88,
+        "#FF9A0A"
+      ],
+      [
+        88,
+        "#FF4438"
+      ],
+      [
+        100,
+        "#F01008"
+      ]
+    ],
+    "load": [
+      [
+        0,
+        "#7BE05A"
+      ],
+      [
+        40,
+        "#C8DE33"
+      ],
+      [
+        62,
+        "#EAD622"
+      ],
+      [
+        82,
+        "#FFA22B"
+      ],
+      [
+        100,
+        "#FF3B30"
+      ]
+    ],
+    "percent": [
+      [
+        0,
+        "#34D399"
+      ],
+      [
+        60,
+        "#FFDD4D"
+      ],
+      [
+        85,
+        "#FF9A0A"
+      ],
+      [
+        95,
+        "#FF4438"
+      ]
+    ],
+    "_comment": "[value, colour] stops. Two stops sharing a value make the colour change abruptly at that threshold."
+  },
+  "pages": [
+    {
+      "type": "overview_temp",
+      "seconds": 5,
+      "aggregate": "max"
+    },
+    {
+      "type": "detail",
+      "group": "hdd",
+      "seconds": 2
+    },
+    {
+      "type": "detail",
+      "group": "nvme",
+      "seconds": 2
+    },
+    {
+      "type": "detail",
+      "group": "cpu",
+      "seconds": 2,
+      "min_items": 2
+    },
+    {
+      "type": "detail_pair",
+      "group": "gpu",
+      "seconds": 2
+    },
+    {
+      "type": "detail_pair",
+      "group": "ram",
+      "seconds": 2
+    },
+    {
+      "type": "area",
+      "metric": "cpu",
+      "seconds": 5
+    },
+    {
+      "type": "area",
+      "metric": "gpu",
+      "seconds": 5
+    },
+    {
+      "type": "area",
+      "metric": "ram",
+      "seconds": 5
+    },
+    {
+      "type": "network",
+      "seconds": 5,
+      "link_mbit": 2500
+    },
+    {
+      "type": "storage",
+      "seconds": 5
+    }
+  ]
+}

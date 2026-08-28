@@ -1,0 +1,19 @@
+[Unit]
+# Install this on the Proxmox HOST (not in the container) when aoo-display runs in an
+# LXC/VM and the physical drives are not visible from inside.
+# It writes the sensors to /srv/aoo/sensors.txt, which must be shared with the container:
+#   pct set <CTID> -mp0 /srv/aoo,mp=/srv/aoo,ro=1
+# aster-sysinfo comes from https://github.com/dev-zetta/aoostar-rs
+Description=aster-sysinfo - sensor collection for aoo-display
+After=multi-user.target
+
+[Service]
+Type=simple
+ExecStartPre=/bin/mkdir -p /srv/aoo
+ExecStart=/usr/local/bin/aster-sysinfo --refresh 5 --disk-refresh 30 --smartctl --out /srv/aoo/sensors.txt
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+out/
+preview/
+*.tar.gz
+.DS_Store
