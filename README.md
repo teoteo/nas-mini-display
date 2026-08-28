@@ -99,7 +99,7 @@ Pick the path that matches where the USB panel is visible.
 The simplest case: the operating system that owns the disks also owns the panel.
 
 ```shell
-git clone https://github.com/<your-account>/nas-mini-display.git
+git clone https://github.com/teoteo/nas-mini-display.git
 cd nas-mini-display
 sudo ./install.sh
 ```
