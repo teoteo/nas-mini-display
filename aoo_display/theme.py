@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import colorsys
+import logging
 import os
 
 # Drawing happens on a 2x canvas (1920x752) which is then downscaled to 960x376:
@@ -112,11 +113,14 @@ def build_scales(cfg: dict | None = None) -> dict[str, Scale]:
 
 
 # ---------------------------------------------------------------------- font
+# The bundled font comes first, so the dashboard never depends on files outside the
+# package (an external folder that is renamed or removed would otherwise silently drop
+# the text to Pillow's tiny bitmap font after the next restart).
 _FONT_DIRS = [
-    "/root/aoostar-rs/fonts",
+    os.path.join(os.path.dirname(__file__), "fonts"),
     "/usr/share/fonts/truetype/dejavu",
     "/usr/share/fonts/truetype/liberation",
-    os.path.join(os.path.dirname(__file__), "fonts"),
+    "/root/aoostar-rs/fonts",
 ]
 _CANDIDATES = ["DejaVuSans.ttf", "LiberationSans-Regular.ttf", "HarmonyOS_Sans_SC_Bold.ttf"]
 
@@ -141,11 +145,27 @@ def _resolve() -> str | None:
     return None
 
 
+_warned = False
+
+
+def _warn_missing_font() -> None:
+    global _warned
+    _warned = True
+    logging.getLogger(__name__).warning(
+        "no TrueType font found (looked for %s in %s): falling back to Pillow's "
+        "default bitmap font, text will be tiny", ", ".join(_CANDIDATES), ", ".join(_FONT_DIRS))
+
+
 def font(size: int):
     from PIL import ImageFont
 
     key = (_font_path or "", size)
     if key not in _cache:
         p = _resolve()
-        _cache[key] = ImageFont.truetype(p, size) if p else ImageFont.load_default()
+        if p:
+            _cache[key] = ImageFont.truetype(p, size)
+        else:
+            if not _warned:
+                _warn_missing_font()
+            _cache[key] = ImageFont.load_default()
     return _cache[key]
